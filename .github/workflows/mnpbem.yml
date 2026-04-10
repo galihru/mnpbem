@@ -257,7 +257,7 @@ jobs:
           body_path: RELEASE_BODY.md
       - name: Attach deployment URL (success)
         if: success()
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           DEPLOY_ENVIRONMENT: ${{ steps.metadata.outputs.PACKAGE_NAME }}
           DEPLOY_URL: https://pypi.org/project/${{ steps.metadata.outputs.PACKAGE_NAME }}/
@@ -292,7 +292,7 @@ jobs:
 
       - name: Attach deployment URL (failure)
         if: failure()
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           DEPLOY_ENVIRONMENT: ${{ steps.metadata.outputs.PACKAGE_NAME }}
           DEPLOY_URL: https://pypi.org/project/${{ steps.metadata.outputs.PACKAGE_NAME }}/
